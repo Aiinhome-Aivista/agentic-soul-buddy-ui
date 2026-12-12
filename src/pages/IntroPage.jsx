@@ -5,9 +5,11 @@ import Footer from "./../components/Footer";
 import { get_url1 } from "../connection/connection";
 import { devUrl1 } from "../env/env";
 import { apiService } from "../service/apiService";
-import screenshot1 from "../assets/image/screenshot-1.png";
-import screenshot2 from "../assets/image/screenshot-2.png";
-import screenshot3 from "../assets/image/screenshot-3.png";
+import screenshot1 from "../assets/image/screenshot-1.webp";
+import screenshot2 from "../assets/image/screenshot-2.webp";
+import screenshot3 from "../assets/image/screenshot-3.webp";
+import reflectionLakeImg from "../assets/image/reflection-lake.webp";
+import meditationWomanImg from "../assets/image/meditation-woman.webp";
 const IntroPage = () => {
     const navigate = useNavigate();
     const [isTransitioning, setIsTransitioning] = useState(false);
@@ -444,7 +446,7 @@ const IntroPage = () => {
                     <div className="scroll-animate scroll-animate-right delay-2 w-full md:w-1/2 relative z-0">
                         <div className="aspect-[4/5] md:aspect-square rounded-[2.5rem] overflow-hidden relative shadow-2xl shadow-primary/10">
                             <div className="absolute inset-0 bg-gradient-to-t from-background-dark/30 to-transparent z-10"></div>
-                            <div className="w-full h-full bg-center bg-cover scale-100 hover:scale-105 transition-transform duration-[2s] ease-in-out" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtsFWOKGwg0007EeBFBqALbjMgMfSOUa0ND0UKGmjYfmKoAypTX_vIMOZ2Dtplnn2yuQ9d4vJ4o2B4rz3nGahTGJgxfBY3R-3F-lG_8A7JPaQ4W62GbFlNTtwcShJN30ep5WvOxIjKSKihy6heCLV4kF-YuCML6NuBYvUhrTPyg8NbECHwTpWU8-yw6mPZIgF0Ex7cI8Oq2j9pXtfvXkFhZ6MybrvjmUHLhvl7xRlM7bYXF7WKI_cGrMWTzuoypd-zE4aRXtFtRHkq')" }}></div>
+                            <div className="w-full h-full bg-center bg-cover scale-100 hover:scale-105 transition-transform duration-[2s] ease-in-out" style={{ backgroundImage: `url(${reflectionLakeImg})` }}></div>
                         </div>
                         <div className="absolute -z-10 -top-10 -right-10 w-64 h-64 bg-secondary/20 rounded-full blur-3xl animate-float"></div>
                         <div className="absolute -z-10 -bottom-10 -left-10 w-64 h-64 bg-primary/20 rounded-full blur-3xl animate-float-delayed"></div>
@@ -634,7 +636,7 @@ const IntroPage = () => {
                     <div className="scroll-animate scroll-animate-left lg:w-1/2">
                         <div className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-xl">
                             <div className="absolute inset-0 bg-primary-dark/20 z-10"></div>
-                            <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJdMyjwKo1ed4KViaAMeXLNG8O8Mk51H2QWUz4iljGjzJnCJeCzQDd89RYrar5g0IPghMeFv_Ve1-NHc0ycaK1oE5ZcIcJyNKvSjGIiTffY9NH-reHsISIjmzddk0121MJAPawEfuLaKzggm3uOe-Jjuox-bu3yjm2chTy-OYTIQTDvXSTPnwHzhal5zG0XtgstpAEs2iqXEFXC4xvPPipaczfOJgARUHADlcAS3HPnMDcCnrLFhMdK0dJtovOnTWGeFAutW8jnRx1')" }}></div>
+                            <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${meditationWomanImg})` }}></div>
                         </div>
                     </div>
                     <div className="scroll-animate scroll-animate-right delay-2 lg:w-1/2 flex flex-col gap-6">

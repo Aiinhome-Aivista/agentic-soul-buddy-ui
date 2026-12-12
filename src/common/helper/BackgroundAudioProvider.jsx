@@ -13,7 +13,7 @@ export default function BackgroundAudioProvider({ children }) {
   useEffect(() => {
     const el = new Audio(background_audio);
     el.loop = true;
-    el.preload = 'auto';
+    el.preload = 'none';
     el.crossOrigin = 'anonymous';
     el.volume = 0; // Optional: start muted/0 for smoother fade-in
     audioRef.current = el;

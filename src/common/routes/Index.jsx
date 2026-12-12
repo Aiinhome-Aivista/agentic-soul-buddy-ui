@@ -1,37 +1,39 @@
-import React from 'react'
+import React, { lazy, Suspense, useContext, useState } from 'react'
 import { Route, Routes, useNavigate, useLocation } from 'react-router-dom'
-
-import IntroPage from '../../pages/IntroPage'
-import Home from '../../pages/Home'
-import LoginLogoutIcon from '../../components/LoginLogoutIcon'
-import Questionnaire from '../../pages/Questionnaire/Questionnaire'
-import DisclaimerModal from '../modal/DisclaimerModal'
-import ContactModal from '../modal/ContactModal'
-import WellBeingProfile from '../modal/WellBeingProfile'
-import TermsModal from '../modal/TermsModal'
-import FaqModal from '../modal/FaqModal'
-import SignupModal2 from '../modal/signupafterquestions';
-import { useContext, useState } from 'react'
 import { Context } from '../helper/Context'
 import GoogleAnalyticsTracker from '../helper/GoogleAnalyticsTracker'
 
-// Legal Pages
-import PrivacyPolicy from '../../pages/legal/PrivacyPolicy'
-import CookiePolicy from '../../pages/legal/CookiePolicy'
-import SubscriptionPolicy from '../../pages/legal/SubscriptionPolicy'
-import TermsOfUse from '../../pages/legal/TermsOfUse'
-import SubscriptionPlansLegal from '../../pages/legal/SubscriptionPlansLegal'
+// Lazy load Route Pages
+const IntroPage = lazy(() => import('../../pages/IntroPage'))
+const Home = lazy(() => import('../../pages/Home'))
+const LoginLogoutIcon = lazy(() => import('../../components/LoginLogoutIcon'))
+const Questionnaire = lazy(() => import('../../pages/Questionnaire/Questionnaire'))
 
-// Support Pages
-import ContactPage from '../../pages/support/ContactPage'
-import SubscriptionPage from '../../pages/SubscriptionPage'
-import PaymentPage from '../../pages/PaymentPage'
-import ReceiptPage from '../../pages/ReceiptPage'
-import TransactionsPage from '../../pages/TransactionsPage'
+// Lazy load Modals
+const DisclaimerModal = lazy(() => import('../modal/DisclaimerModal'))
+const ContactModal = lazy(() => import('../modal/ContactModal'))
+const WellBeingProfile = lazy(() => import('../modal/WellBeingProfile'))
+const TermsModal = lazy(() => import('../modal/TermsModal'))
+const FaqModal = lazy(() => import('../modal/FaqModal'))
+const SignupModal2 = lazy(() => import('../modal/signupafterquestions'))
 
-// Community Pages
-import Blog from '../../pages/blog/BlogAll'
-import BlogDetails from '../../pages/blog/components/BlogDetails'
+// Lazy load Legal Pages
+const PrivacyPolicy = lazy(() => import('../../pages/legal/PrivacyPolicy'))
+const CookiePolicy = lazy(() => import('../../pages/legal/CookiePolicy'))
+const SubscriptionPolicy = lazy(() => import('../../pages/legal/SubscriptionPolicy'))
+const TermsOfUse = lazy(() => import('../../pages/legal/TermsOfUse'))
+const SubscriptionPlansLegal = lazy(() => import('../../pages/legal/SubscriptionPlansLegal'))
+
+// Lazy load Support Pages
+const ContactPage = lazy(() => import('../../pages/support/ContactPage'))
+const SubscriptionPage = lazy(() => import('../../pages/SubscriptionPage'))
+const PaymentPage = lazy(() => import('../../pages/PaymentPage'))
+const ReceiptPage = lazy(() => import('../../pages/ReceiptPage'))
+const TransactionsPage = lazy(() => import('../../pages/TransactionsPage'))
+
+// Lazy load Community / Blog Pages
+const Blog = lazy(() => import('../../pages/blog/BlogAll'))
+const BlogDetails = lazy(() => import('../../pages/blog/components/BlogDetails'))
 
 
 const DisclaimerWrapper = () => {
@@ -67,34 +69,36 @@ function Index() {
     return (
         <>
             <GoogleAnalyticsTracker />
-            <Routes>
-                <Route path="/" element={<IntroPage />} />
-                <Route path="/home" element={<Home />} />
-                <Route path="/wave" element={<LoginLogoutIcon />} />
-                <Route path="/questionnaire" element={<Questionnaire />} />
-                <Route path="/disclaimer" element={<DisclaimerWrapper />} />
-                <Route path="/terms" element={<TermsWrapper />} />
+            <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+                <Routes>
+                    <Route path="/" element={<IntroPage />} />
+                    <Route path="/home" element={<Home />} />
+                    <Route path="/wave" element={<LoginLogoutIcon />} />
+                    <Route path="/questionnaire" element={<Questionnaire />} />
+                    <Route path="/disclaimer" element={<DisclaimerWrapper />} />
+                    <Route path="/terms" element={<TermsWrapper />} />
 
-                {/* Legal Pages */}
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                <Route path="/terms-of-use" element={<TermsOfUse />} />
-                <Route path="/cookie-policy" element={<CookiePolicy />} />
-                <Route path="/subscription-policy" element={<SubscriptionPolicy />} />
-                <Route path="/pricing" element={<SubscriptionPlansLegal />} />
+                    {/* Legal Pages */}
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/terms-of-use" element={<TermsOfUse />} />
+                    <Route path="/cookie-policy" element={<CookiePolicy />} />
+                    <Route path="/subscription-policy" element={<SubscriptionPolicy />} />
+                    <Route path="/pricing" element={<SubscriptionPlansLegal />} />
 
-                {/* Support Pages */}
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/subscription" element={<SubscriptionPage />} />
-                <Route path="/payment" element={<PaymentPage />} />
-                <Route path="/receipt" element={<ReceiptPage />} />
-                <Route path="/transactions" element={<TransactionsPage />} />
-                {/* community or blog pages */}
-                <Route path="/blog/all" element={<Blog />} />
-                <Route path="/blog/:title" element={<BlogDetails />} />
-            </Routes>
-            {contactModal && <ContactModal />}
-            {profileModal && <WellBeingProfile onClose={() => setProfileModal(false)} />}
-            {faqModal && <FaqModal onClose={() => setFaqModal(false)} />}
+                    {/* Support Pages */}
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/subscription" element={<SubscriptionPage />} />
+                    <Route path="/payment" element={<PaymentPage />} />
+                    <Route path="/receipt" element={<ReceiptPage />} />
+                    <Route path="/transactions" element={<TransactionsPage />} />
+                    {/* community or blog pages */}
+                    <Route path="/blog/all" element={<Blog />} />
+                    <Route path="/blog/:title" element={<BlogDetails />} />
+                </Routes>
+                {contactModal && <ContactModal />}
+                {profileModal && <WellBeingProfile onClose={() => setProfileModal(false)} />}
+                {faqModal && <FaqModal onClose={() => setFaqModal(false)} />}
+            </Suspense>
         </>
     )
 }

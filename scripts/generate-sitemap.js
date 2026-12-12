@@ -54,10 +54,19 @@ async function generateSitemap() {
             blogs = Array.isArray(data) ? data : (data.data || []);
             console.log(`✅ Successfully fetched ${blogs.length} published blogs from API.`);
         } else {
-            console.warn(`⚠️ API responded with status ${res.status}. Using existing static pages.`);
+            console.warn(`⚠️ API responded with status ${res.status}.`);
         }
     } catch (err) {
-        console.warn(`⚠️ Could not reach blogs API (${err.message}). Using existing static pages.`);
+        console.warn(`⚠️ Could not reach blogs API (${err.message}).`);
+    }
+
+    // If API failed and we already have a sitemap with blogs, don't overwrite it with empty blogs
+    if (blogs.length === 0 && fs.existsSync(SITEMAP_PATH)) {
+        const existing = fs.readFileSync(SITEMAP_PATH, 'utf-8');
+        if (existing.includes('/blog/')) {
+            console.log('ℹ️ Preserving existing sitemap with blogs since API was unreachable.');
+            return;
+        }
     }
 
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
