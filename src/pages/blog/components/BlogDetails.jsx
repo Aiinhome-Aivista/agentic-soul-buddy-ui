@@ -267,25 +267,49 @@ const BlogDetails = () => {
               </span>
             </nav>
             <div className="flex items-center gap-3">
-              <div className="text-right hidden md:block">
-                <div className="flex items-center justify-end gap-2">
-                  <p className='text-sm text-white font-serif'>Author :</p>
-                  <p className="text-sm font-medium text-[#8AA399] font-serif italic">{blog.author_name}</p>
-                </div>
-                <p className="text-[10px] text-[#9ca3af] uppercase tracking-widest text-left">
-                  {new Date(blog.created_at || blog.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                </p>
-              </div>
+              {(() => {
+                const createdDate = new Date(blog.created_at || blog.date);
+                const updatedDate = blog.updated_at ? new Date(blog.updated_at) : null;
+                const isUpdatedDifferentDay =
+                  updatedDate &&
+                  !isNaN(updatedDate.getTime()) &&
+                  updatedDate.toDateString() !== createdDate.toDateString();
 
-              <div className="text-left md:hidden">
-                <div className="flex items-center gap-2">
-                  <p className='text-sm text-white'>Author :</p>
-                  <p className="text-sm font-medium text-[#8AA399] font-serif italic">{blog.author_name}</p>
-                </div>
-                <p className="text-[10px] text-[#9ca3af] uppercase tracking-widest mt-0.5">
-                  {new Date(blog.created_at || blog.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-                </p>
-              </div>
+                const dateMarkup = (
+                  <>
+                    {createdDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                    {isUpdatedDifferentDay && (
+                      <span className="ml-2 text-[#8AA399]">
+                        • Updated: {updatedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                      </span>
+                    )}
+                  </>
+                );
+
+                return (
+                  <>
+                    <div className="text-right hidden md:block">
+                      <div className="flex items-center justify-end gap-2">
+                        <p className='text-sm text-white font-serif'>Author :</p>
+                        <p className="text-sm font-medium text-[#8AA399] font-serif italic">{blog.author_name}</p>
+                      </div>
+                      <p className="text-[10px] text-[#9ca3af] uppercase tracking-widest text-left">
+                        {dateMarkup}
+                      </p>
+                    </div>
+
+                    <div className="text-left md:hidden">
+                      <div className="flex items-center gap-2">
+                        <p className='text-sm text-white'>Author :</p>
+                        <p className="text-sm font-medium text-[#8AA399] font-serif italic">{blog.author_name}</p>
+                      </div>
+                      <p className="text-[10px] text-[#9ca3af] uppercase tracking-widest mt-0.5">
+                        {dateMarkup}
+                      </p>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
 

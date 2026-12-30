@@ -87,19 +87,34 @@ const SeoHelper = ({
 
     const canonical = `https://www.souljunction.life${location.pathname}`;
 
-    // Schema generation logic
+    // Schema generation logic (Organization + WebSite with alternateName)
     const defaultSchema = {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": title,
-        "description": description,
-        "keywords": keywords,
-        "url": canonical,
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": `https://www.souljunction.life/search?q={search_term_string}`,
-            "query-input": "required name=search_term_string"
-        }
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://www.souljunction.life/#organization",
+                "name": "Souljunction",
+                "alternateName": ["Soul Junction", "Souljunction"],
+                "url": "https://www.souljunction.life/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://aivista.co.in/souljunction/logo"
+                }
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://www.souljunction.life/#website",
+                "name": "Souljunction",
+                "alternateName": ["Soul Junction", "Souljunction"],
+                "description": description,
+                "keywords": keywords,
+                "url": "https://www.souljunction.life/",
+                "publisher": {
+                    "@id": "https://www.souljunction.life/#organization"
+                }
+            }
+        ]
     };
 
 

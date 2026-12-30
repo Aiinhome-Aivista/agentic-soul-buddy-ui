@@ -34,6 +34,7 @@ const TransactionsPage = lazy(() => import('../../pages/TransactionsPage'))
 // Lazy load Community / Blog Pages
 const Blog = lazy(() => import('../../pages/blog/BlogAll'))
 const BlogDetails = lazy(() => import('../../pages/blog/components/BlogDetails'))
+const NotFound = lazy(() => import('../../pages/NotFound'))
 
 
 const DisclaimerWrapper = () => {
@@ -94,6 +95,7 @@ function Index() {
                     {/* community or blog pages */}
                     <Route path="/blog/all" element={<Blog />} />
                     <Route path="/blog/:title" element={<BlogDetails />} />
+                    <Route path="*" element={<NotFound />} />
                 </Routes>
                 {contactModal && <ContactModal />}
                 {profileModal && <WellBeingProfile onClose={() => setProfileModal(false)} />}

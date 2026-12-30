@@ -65,7 +65,18 @@ const SeoBlogDetails = ({ blog }) => {
             "@type": "Person",
             name: blog.author_name || "SoulJunction"
         },
+        publisher: {
+            "@type": "Organization",
+            name: "Souljunction",
+            alternateName: ["Soul Junction", "Souljunction"],
+            url: "https://www.souljunction.life/",
+            logo: {
+                "@type": "ImageObject",
+                url: "https://aivista.co.in/souljunction/logo"
+            }
+        },
         datePublished: blog.created_at,
+        dateModified: blog.updated_at || blog.created_at,
         mainEntityOfPage: canonical
     };
 

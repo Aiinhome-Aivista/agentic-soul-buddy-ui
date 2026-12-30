@@ -11,7 +11,6 @@ export default function VideoBackground() {
                 loop
                 muted
                 playsInline
-                preload="metadata"
                 poster={videoPoster}
                 className="video-content"
             >

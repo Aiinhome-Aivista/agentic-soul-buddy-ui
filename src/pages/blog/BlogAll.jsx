@@ -258,9 +258,9 @@ const Blog = () => {
                 <div className="max-w-360 mx-auto">
                     <div className="flex justify-between items-start mb-12">
                         <div className="max-w-2xl">
-                            <h2 className="text-4xl md:text-5xl text-white tracking-tight mb-3">
+                            <h1 className="text-4xl md:text-5xl text-white tracking-tight mb-3">
                                 Blogs &amp; <span className="italic text-primary">Stories</span>
-                            </h2>
+                            </h1>
                             <p className="text-text-muted text-lg font-light leading-relaxed">Deep dives into the art of being, curated for your quiet moments.</p>
                         </div>
 
